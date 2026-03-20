@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Screener</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="hero">
+    <div class="badge">AI-Powered · Built on AWS</div>
+    <h1>Screen your resume with <span class="gradient-text">AI</span></h1>
+    <p class="hero-sub">Upload your resume, paste a job description — get an instant match score</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">10s</div><div class="stat-label">Analysis time</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">AI Powered</div></div>
+      <div class="stat"><div class="stat-num">Free</div><div class="stat-label">To use</div></div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="upload-card" onclick="document.getElementById('resumeFile').click()">
+      <div class="upload-icon-wrap">📄</div>
+      <div class="upload-title">Drop your resume here</div>
+      <div class="upload-sub">Supports PDF · Max 5MB</div>
+      <input type="file" id="resumeFile" accept=".pdf" style="display:none" onchange="handleFile(this)" />
+    </div>
+
+    <div id="fileInfo" class="file-uploaded" style="display:none">
+      <div class="file-icon">📄</div>
+      <div>
+        <div class="file-name" id="fileName"></div>
+        <div class="file-size" id="fileSize"></div>
+      </div>
+      <div class="file-check">✓</div>
+    </div>
+
+    <div class="jd-label">Paste the job description</div>
+    <textarea id="jobDesc" class="jd-input" placeholder="Paste the job description here..."></textarea>
+
+    <button class="screen-btn" onclick="screenResume()">✨ Screen my resume with AI</button>
+
+    <div id="loading" style="display:none" class="loading-wrap">
+      <div class="spinner"></div>
+      <p>AI is analyzing your resume...</p>
+    </div>
+
+    <div id="results" style="display:none">
+      <div class="results-title">Your results</div>
+
+      <div class="score-card">
+        <div class="score-ring">
+          <div class="score-inner">
+            <div class="score-pct" id="scoreNum">0%</div>
+            <div class="score-match">match</div>
+          </div>
+        </div>
+        <div class="score-text">
+          <h3 id="scoreTitle"></h3>
+          <p id="scoreDesc"></p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="skill-card">
+          <div class="skill-card-title green">Matching skills</div>
+          <div class="pills" id="matchingSkills"></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title red">Missing skills</div>
+          <div class="pills" id="missingSkills"></div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-title">AI recommendation</div>
+        <div class="rec-text" id="recommendation"></div>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="arch-pill">AWS S3</div>
+      <div class="arch-pill">Lambda</div>
+      <div class="arch-pill">API Gateway</div>
+      <div class="arch-pill">Gemini AI</div>
+      <div class="arch-pill">Terraform</div>
+      <div class="arch-pill">GitHub Actions</div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
